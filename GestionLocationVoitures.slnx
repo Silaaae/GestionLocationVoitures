@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Solution Items/" />
+  <Project Path="GestionLocationVoitures.DAL/GestionLocationVoitures.DAL.csproj" />
+  <Project Path="TestConsole/TestConsole.csproj" />
+</Solution>

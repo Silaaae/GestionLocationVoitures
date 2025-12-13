@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/" />
+  <Project Path="GestionLocationVoitures.BackOffice/GestionLocationVoitures.BackOffice.csproj" Id="099d4166-fd05-47d4-b0d3-6a691a4a9712" />
   <Project Path="GestionLocationVoitures.DAL/GestionLocationVoitures.DAL.csproj" />
   <Project Path="TestConsole/TestConsole.csproj" />
 </Solution>

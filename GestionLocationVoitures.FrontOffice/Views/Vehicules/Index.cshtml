@@ -1,0 +1,42 @@
+﻿@model IEnumerable<GestionLocationVoitures.DAL.Models.Vehicule>
+
+<h2>Liste des véhicules</h2>
+
+<!-- Bouton pour ajouter un véhicule -->
+<p>
+    <a asp-action="Create" class="btn btn-primary">Ajouter une véhicule</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Marque</th>
+            <th>Modèle</th>
+            <th>Matricule</th>
+            <th>Couleur</th>
+            <th>Prix/jour</th>
+            <th>Type</th>
+            <th>Disponible</th>
+            <th>Actions</th> <!-- Pour Edit/Delete -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Marque</td>
+                <td>@v.Modele</td>
+                <td>@v.Matricule</td>
+                <td>@v.Couleur</td>
+                <td>@v.PrixJour</td>
+                <td>@v.TypeVehicule?.Libelle</td> <!-- ?. pour éviter erreur si TypeVehicule est null -->
+                <td>@(v.Disponible ? "Oui" : "Non")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@v.IdVehicule" class="btn btn-sm btn-warning">Modifier</a>
+                    <a asp-action="Details" asp-route-id="@v.IdVehicule" class="btn btn-sm btn-info">Détails</a>
+                    <a asp-action="Delete" asp-route-id="@v.IdVehicule" class="btn btn-sm btn-danger">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

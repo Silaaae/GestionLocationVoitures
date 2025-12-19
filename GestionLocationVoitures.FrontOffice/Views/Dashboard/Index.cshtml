@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Tableau de bord";
+    Layout = "_Layout";
+}
+
+<h1>Bienvenue sur le Dashboard</h1>
+<p>Utilisateur connecté : <strong>@ViewBag.User</strong></p>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center bg-primary text-white p-3">
+            <h5>Clients</h5>
+            <h2>@ViewBag.NbClients</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-success text-white p-3">
+            <h5>Véhicules</h5>
+            <h2>@ViewBag.NbVehicules</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-warning text-white p-3">
+            <h5>Locations</h5>
+            <h2>@ViewBag.NbLocations</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center bg-danger text-white p-3">
+            <h5>TypeVehicules</h5>
+            <h2>@ViewBag.NbTypeVehicules</h2>
+        </div>
+    </div>
+    @* <br />
+    <div class="col-md-3">
+        <div class="card text-center bg-danger text-white p-3">
+            <h5>Revenus (€)</h5>
+            <h2>@ViewBag.Revenus</h2>
+        </div>
+    </div> *@
+</div>

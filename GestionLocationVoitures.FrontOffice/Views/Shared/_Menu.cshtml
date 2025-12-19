@@ -1,0 +1,61 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<div class="bg-dark text-white p-3" style="width:250px; min-height:100vh;">
+    <h4 class="text-center">🚗 Car Rental</h4>
+    <hr />
+
+    <ul class="nav flex-column">
+
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-controller="Dashboard" asp-action="Index">
+                📊 Dashboard
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-controller="Clients" asp-action="Index">
+                👤 Clients
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-controller="Vehicules" asp-action="Index">
+                🚘 Véhicules
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-controller="Locations" asp-action="Index">
+                📄 Locations
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-controller="Paiements" asp-action="Index">
+                💳 Paiements
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-white" asp-controller="Rapports" asp-action="Index">
+                📈 Rapports
+            </a>
+        </li>
+
+    </ul>
+
+    <hr />
+
+    <div class="text-center mt-3">
+        <span class="d-block mb-2">
+            👋 @HttpContextAccessor.HttpContext.Session.GetString("User")
+        </span>
+
+        <a class="btn btn-outline-danger btn-sm"
+           asp-controller="Auth"
+           asp-action="Logout">
+            Déconnexion
+        </a>
+    </div>
+</div>

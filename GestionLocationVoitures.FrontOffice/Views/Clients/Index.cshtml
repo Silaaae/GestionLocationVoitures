@@ -1,0 +1,40 @@
+﻿@model List<GestionLocationVoitures.DAL.Models.Client>
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<h2>Liste des clients</h2>
+<a asp-action="Create" class="btn btn-success mb-3">Ajouter un client</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model)
+        {
+            <tr>
+                <td>@client.Nom</td>
+                <td>@client.Prenom</td>
+                <td>@client.Email</td>
+                <td>@client.Telephone</td>
+                <td>
+                    <a asp-action="Details" asp-route-IdClient="@client.IdClient" class="btn btn-info btn-sm">Détails</a>
+                    <a asp-action="Edit" asp-route-IdClient="@client.IdClient" class="btn btn-primary btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-IdClient="@client.IdClient"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Voulez-vous vraiment supprimer ce client ?');">
+                        Supprimer
+                    </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

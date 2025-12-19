@@ -1,0 +1,75 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestion Location Voitures</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/css/site.css?v=1.0.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <div class="d-flex">
+
+        <!-- Menu latéral -->
+        <div class="sidebar bg-dark text-white p-3">
+            <h4 class="text-center py-3">
+                <i class="bi bi-car-front-fill"></i> Luxauto
+            </h4>
+
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-controller="Dashboard" asp-action="Index">📊 Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-controller="Clients" asp-action="Index">👤 Clients</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-controller="Vehicules" asp-action="Index">🚘 Véhicules</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-controller="Locations" asp-action="Index">📄 Locations</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-controller="Paiements" asp-action="Index">💳 Paiements</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-controller="TypeVehicules" asp-action="Index"> TypeVehicule</a>
+                </li>
+            </ul>
+
+            <!-- Utilisateur connecté -->
+            <div class="text-center mt-4">
+                @{
+                    var user = HttpContextAccessor.HttpContext?.Session.GetString("User") ?? "Invité";
+                }
+                <span class="d-block mb-2">👋 @user</span>
+                <a class="btn btn-outline-danger btn-sm" asp-controller="Auth" asp-action="Logout">Déconnexion</a>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="flex-grow-1 p-3">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- JS Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+   
+
+    <!-- ✅ jQuery (AVANT validation) -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <!-- ✅ SECTION SCRIPTS (CORRECTION) -->
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

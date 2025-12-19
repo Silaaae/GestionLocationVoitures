@@ -1,1 +1,21 @@
-﻿
+﻿@model GestionLocationVoitures.DAL.Models.Location
+
+<h2>Supprimer une location</h2>
+
+<p>Voulez-vous vraiment supprimer cette location ?</p>
+
+<div>
+    <p>IdLocation: @Model.IdLocation</p>
+    <p>IdClient: @Model.IdClient</p>
+    <p>IdVehicule: @Model.IdVehicule</p>
+    <p>DateDebut: @Model.DateDebut.ToShortDateString()</p>
+    <p>DateFin: @Model.DateFin.ToShortDateString()</p>
+    <p>PrixTotal: @Model.PrixTotal</p>
+    <p>Statut: @Model.Statut</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="IdLocation" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

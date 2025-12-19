@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="~/css/site.css?v=1.0.0" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
 </head>
 
 <body>
@@ -23,26 +25,34 @@
                 <i class="bi bi-car-front-fill"></i> Luxauto
             </h4>
 
-            <ul class="nav flex-column">
+            <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link text-white" asp-controller="Dashboard" asp-action="Index">📊 Dashboard</a>
+                    <a class="nav-link text-white" asp-controller="Clients" asp-action="Index">
+                        <i class="fas fa-users me-2"></i> Clients
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" asp-controller="Clients" asp-action="Index">👤 Clients</a>
+                    <a class="nav-link text-white" asp-controller="Vehicules" asp-action="Index">
+                        <i class="fas fa-car me-2"></i> Véhicules
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" asp-controller="Vehicules" asp-action="Index">🚘 Véhicules</a>
+                    <a class="nav-link text-white" asp-controller="Locations" asp-action="Index">
+                        <i class="fas fa-calendar-check me-2"></i> Locations
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" asp-controller="Locations" asp-action="Index">📄 Locations</a>
+                    <a class="nav-link text-white" asp-controller="TypeVehicules" asp-action="Index">
+                        <i class="fas fa-search me-2"></i> TypeVehicules
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" asp-controller="Paiements" asp-action="Index">💳 Paiements</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white" asp-controller="TypeVehicules" asp-action="Index"> TypeVehicule</a>
+                    <a class="nav-link text-white" asp-controller="Paiements" asp-action="Index">
+                        <i class="fas fa-euro-sign me-2"></i> Revenus
+                    </a>
                 </li>
             </ul>
+
 
             <!-- Utilisateur connecté -->
             <div class="text-center mt-4">

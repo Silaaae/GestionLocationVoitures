@@ -8,7 +8,7 @@ namespace GestionLocationVoitures.DAL.Interfaces
     {
         Vehicule GetByImmatriculation(string immatriculation);
         List<Vehicule> GetByStatut(string statut); // "Disponible", "Loue", etc.
-        List<Vehicule> GetByType(int idTypeVehicule);
+        //List<Vehicule> GetByType(int idTypeVehicule);
         List<Vehicule> Search(string searchTerm); // recherche sur Marque, Modele ou Immatriculation
         bool ImmatriculationExists(string immatriculation);
         bool NumeroChassisExists(string numeroChassis);

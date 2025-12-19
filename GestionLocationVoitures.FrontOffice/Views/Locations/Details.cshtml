@@ -1,1 +1,15 @@
-﻿
+﻿@model GestionLocationVoitures.DAL.Models.Location
+
+<h2>Détails de la location</h2>
+
+<p>IdLocation: @Model.IdLocation</p>
+<p>IdClient: @Model.IdClient</p>
+<p>IdVehicule: @Model.IdVehicule</p>
+<p>DateDebut: @Model.DateDebut.ToShortDateString()</p>
+<p>DateFin: @Model.DateFin.ToShortDateString()</p>
+<p>PrixTotal: @Model.PrixTotal</p>
+<p>Statut: @Model.Statut</p>
+<p>DateCreation: @Model.DateCreation.ToString("g")</p>
+
+<a asp-action="Edit" asp-route-id="@Model.IdLocation" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

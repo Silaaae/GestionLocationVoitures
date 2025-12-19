@@ -1,1 +1,36 @@
-﻿
+﻿@model IEnumerable<GestionLocationVoitures.DAL.Models.Paiement>
+
+<h2>Liste des paiements</h2>
+<p><a asp-action="Create" class="btn btn-success">Créer</a></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>IdPaiement</th>
+            <th>IdLocation</th>
+            <th>Montant</th>
+            <th>ModePaiement</th>
+            <th>Statut</th>
+            <th>DatePaiement</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.IdPaiement</td>
+                <td>@p.IdLocation</td>
+                <td>@p.Montant</td>
+                <td>@p.ModePaiement</td>
+                <td>@p.Statut</td>
+                <td>@p.DatePaiement.ToString("g")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@p.IdPaiement" class="btn btn-info btn-sm">Détails</a>
+                    <a asp-action="Edit" asp-route-id="@p.IdPaiement" class="btn btn-primary btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@p.IdPaiement" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

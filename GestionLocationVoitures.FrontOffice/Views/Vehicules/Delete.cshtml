@@ -1,0 +1,17 @@
+﻿@model GestionLocationVoitures.DAL.Models.Vehicule
+
+<h2>Supprimer le véhicule</h2>
+
+<p>Voulez-vous vraiment supprimer ce véhicule ?</p>
+
+<div>
+    <p><strong>Matricule :</strong> @Model.Matricule</p>
+    <p><strong>Marque :</strong> @Model.Marque</p>
+    <p><strong>Modèle :</strong> @Model.Modele</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="IdVehicule" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

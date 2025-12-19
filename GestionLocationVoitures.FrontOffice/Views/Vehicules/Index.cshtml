@@ -2,39 +2,34 @@
 
 <h2>Liste des véhicules</h2>
 
-<!-- Bouton pour ajouter un véhicule -->
-<p>
-    <a asp-action="Create" class="btn btn-primary">Ajouter une véhicule</a>
-</p>
+<p><a asp-action="Create" class="btn btn-success">Créer un véhicule</a></p>
 
-<table class="table table-striped">
+<table class="table table-bordered">
     <thead>
         <tr>
+            <th>Id</th>
+            <th>Matricule</th>
             <th>Marque</th>
             <th>Modèle</th>
-            <th>Matricule</th>
-            <th>Couleur</th>
-            <th>Prix/jour</th>
-            <th>Type</th>
+            <th>Année</th>
             <th>Disponible</th>
-            <th>Actions</th> <!-- Pour Edit/Delete -->
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
         @foreach (var v in Model)
         {
             <tr>
+                <td>@v.IdVehicule</td>
+                <td>@v.Matricule</td>
                 <td>@v.Marque</td>
                 <td>@v.Modele</td>
-                <td>@v.Matricule</td>
-                <td>@v.Couleur</td>
-                <td>@v.PrixJour</td>
-                <td>@v.TypeVehicule?.Libelle</td> <!-- ?. pour éviter erreur si TypeVehicule est null -->
+                <td>@v.Annee</td>
                 <td>@(v.Disponible ? "Oui" : "Non")</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@v.IdVehicule" class="btn btn-sm btn-warning">Modifier</a>
-                    <a asp-action="Details" asp-route-id="@v.IdVehicule" class="btn btn-sm btn-info">Détails</a>
-                    <a asp-action="Delete" asp-route-id="@v.IdVehicule" class="btn btn-sm btn-danger">Supprimer</a>
+                    <a asp-action="Details" asp-route-id="@v.IdVehicule" class="btn btn-info btn-sm">Détails</a>
+                    <a asp-action="Edit" asp-route-id="@v.IdVehicule" class="btn btn-primary btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@v.IdVehicule" class="btn btn-danger btn-sm">Supprimer</a>
                 </td>
             </tr>
         }

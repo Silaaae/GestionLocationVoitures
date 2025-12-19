@@ -1,1 +1,34 @@
-﻿
+﻿@model GestionLocationVoitures.DAL.Models.Paiement
+
+@{
+    ViewData["Title"] = "Modifier un paiement";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdPaiement" />
+
+    <div class="form-group">
+        <label>Id Location</label>
+        <input asp-for="IdLocation" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Montant</label>
+        <input asp-for="Montant" type="number" step="0.01" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Mode Paiement</label>
+        <input asp-for="ModePaiement" class="form-control" placeholder="Espèces, Carte bancaire, Virement" />
+    </div>
+
+    <div class="form-group">
+        <label>Statut</label>
+        <input asp-for="Statut" class="form-control" placeholder="Payé, En attente, Annulé" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Modifier</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

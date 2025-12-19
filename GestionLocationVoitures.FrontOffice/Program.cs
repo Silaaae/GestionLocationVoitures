@@ -14,6 +14,7 @@ builder.Services.AddScoped<ClientRepository>();
 builder.Services.AddScoped<VehiculeRepository>();
 builder.Services.AddScoped<LocationRepository>();
 builder.Services.AddScoped<PaiementRepository>();
+builder.Services.AddScoped<TypeVehiculeRepository>();
 //builder.Services.AddScoped<RapportRepository>();
 
 // IHttpContextAccessor pour accéder à HttpContext dans les vues ou services

@@ -1,1 +1,20 @@
-﻿
+﻿@model GestionLocationVoitures.DAL.Models.Paiement
+
+@{
+    ViewData["Title"] = "Détails du paiement";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="card p-3 mb-3">
+    <p><strong>Id Paiement :</strong> @Model.IdPaiement</p>
+    <p><strong>Id Location :</strong> @Model.IdLocation</p>
+    <p><strong>Montant :</strong> @Model.Montant</p>
+    <p><strong>Mode Paiement :</strong> @Model.ModePaiement</p>
+    <p><strong>Statut :</strong> @Model.Statut</p>
+    <p><strong>Date Paiement :</strong> @Model.DatePaiement.ToString("dd/MM/yyyy HH:mm")</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Retour</a>
+<a asp-action="Edit" asp-route-id="@Model.IdPaiement" class="btn btn-primary">Modifier</a>
+<a asp-action="Delete" asp-route-id="@Model.IdPaiement" class="btn btn-danger">Supprimer</a>

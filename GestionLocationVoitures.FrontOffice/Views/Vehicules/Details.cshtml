@@ -2,10 +2,16 @@
 
 <h2>Détails du véhicule</h2>
 
-<p><strong>Marque :</strong> @Model.Marque</p>
-<p><strong>Modèle :</strong> @Model.Modele</p>
-<p><strong>Matricule :</strong> @Model.Matricule</p>
-<p><strong>Couleur :</strong> @Model.Couleur</p>
-<p><strong>Prix/jour :</strong> @Model.PrixJour</p>
-<p><strong>Type :</strong> @Model.TypeVehicule?.Libelle</p>
-<p><strong>Disponible :</strong> @(Model.Disponible ? "Oui" : "Non")</p>
+<div>
+    <p><strong>Matricule :</strong> @Model.Matricule</p>
+    <p><strong>Marque :</strong> @Model.Marque</p>
+    <p><strong>Modèle :</strong> @Model.Modele</p>
+    <p><strong>Année :</strong> @Model.Annee</p>
+    <p><strong>Couleur :</strong> @Model.Couleur</p>
+    <p><strong>Kilométrage :</strong> @Model.Kilometrage</p>
+    <p><strong>Prix/jour :</strong> @Model.PrixJour</p>
+    @* <p><strong>Type Véhicule :</strong> @Model.IdTypeVehicule</p> *@
+    <p><strong>Disponible :</strong> @(Model.Disponible ? "Oui" : "Non")</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

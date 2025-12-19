@@ -1,0 +1,26 @@
+﻿@model GestionLocationVoitures.DAL.Models.Paiement
+
+@{
+    ViewData["Title"] = "Supprimer un paiement";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="alert alert-warning">
+    <p>Voulez-vous vraiment supprimer ce paiement ? Cette action est irréversible.</p>
+</div>
+
+<div class="card p-3 mb-3">
+    <p><strong>Id Paiement :</strong> @Model.IdPaiement</p>
+    <p><strong>Id Location :</strong> @Model.IdLocation</p>
+    <p><strong>Montant :</strong> @Model.Montant</p>
+    <p><strong>Mode Paiement :</strong> @Model.ModePaiement</p>
+    <p><strong>Statut :</strong> @Model.Statut</p>
+    <p><strong>Date Paiement :</strong> @Model.DatePaiement.ToString("dd/MM/yyyy HH:mm")</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="IdPaiement" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

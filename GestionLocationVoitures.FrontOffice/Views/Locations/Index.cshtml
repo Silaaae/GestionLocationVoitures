@@ -1,1 +1,40 @@
-﻿
+﻿@model IEnumerable<GestionLocationVoitures.DAL.Models.Location>
+
+<h2>Liste des locations</h2>
+<p><a asp-action="Create" class="btn btn-success">Créer</a></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>IdLocation</th>
+            <th>IdClient</th>
+            <th>IdVehicule</th>
+            <th>DateDebut</th>
+            <th>DateFin</th>
+            <th>PrixTotal</th>
+            <th>Statut</th>
+            <th>DateCreation</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loc in Model)
+        {
+            <tr>
+                <td>@loc.IdLocation</td>
+                <td>@loc.IdClient</td>
+                <td>@loc.IdVehicule</td>
+                <td>@loc.DateDebut.ToShortDateString()</td>
+                <td>@loc.DateFin.ToShortDateString()</td>
+                <td>@loc.PrixTotal</td>
+                <td>@loc.Statut</td>
+                <td>@loc.DateCreation.ToString("g")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@loc.IdLocation" class="btn btn-info btn-sm">Détails</a>
+                    <a asp-action="Edit" asp-route-id="@loc.IdLocation" class="btn btn-primary btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@loc.IdLocation" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

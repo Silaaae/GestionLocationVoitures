@@ -1,1 +1,44 @@
-﻿
+﻿@model GestionLocationVoitures.DAL.Models.Location
+
+@{
+    ViewData["Title"] = "Modifier la location";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdLocation" />
+
+    <div class="form-group">
+        <label asp-for="IdClient">Id Client</label>
+        <input asp-for="IdClient" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IdVehicule">Id Véhicule</label>
+        <input asp-for="IdVehicule" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DateDebut">Date Début</label>
+        <input asp-for="DateDebut" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DateFin">Date Fin</label>
+        <input asp-for="DateFin" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PrixTotal">Prix Total</label>
+        <input asp-for="PrixTotal" type="number" step="0.01" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Statut">Statut</label>
+        <input asp-for="Statut" class="form-control" placeholder="En cours, Terminée ou Annulée" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Modifier</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

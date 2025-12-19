@@ -1,7 +1,9 @@
-﻿using System;
+﻿using GestionLocationVoitures.DAL;
+using GestionLocationVoitures.DAL.Models;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using GestionLocationVoitures.DAL.Models;
+using System.Linq;
 
 namespace GestionLocationVoitures.DAL.Repositories
 {
@@ -10,25 +12,17 @@ namespace GestionLocationVoitures.DAL.Repositories
         public List<Location> GetAll()
         {
             var list = new List<Location>();
-
             using (var conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
-                var cmd = new SqlCommand(
-                    @"SELECT l.*, 
-                             c.Nom AS ClientNom, c.Prenom AS ClientPrenom, c.Email AS ClientEmail,
-                             v.Marque, v.Modele, v.Matricule, v.Disponible,
-                             t.Libelle AS TypeVehicule
-                      FROM Locations l
-                      INNER JOIN Clients c ON l.IdClient = c.IdClient
-                      INNER JOIN Vehicules v ON l.IdVehicule = v.IdVehicule
-                      INNER JOIN TypeVehicules t ON v.IdTypeVehicule = t.IdTypeVehicule", conn);
+                var cmd = conn.CreateCommand();
+                cmd.CommandText = "SELECT * FROM Locations";
 
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        var location = new Location
+                        list.Add(new Location
                         {
                             IdLocation = (int)reader["IdLocation"],
                             IdClient = (int)reader["IdClient"],
@@ -37,57 +31,74 @@ namespace GestionLocationVoitures.DAL.Repositories
                             DateFin = (DateTime)reader["DateFin"],
                             PrixTotal = (decimal)reader["PrixTotal"],
                             Statut = reader["Statut"].ToString(),
-                            DateCreation = (DateTime)reader["DateCreation"],
-
-                            Client = new Client
-                            {
-                                IdClient = (int)reader["IdClient"],
-                                Nom = reader["ClientNom"].ToString(),
-                                Prenom = reader["ClientPrenom"].ToString(),
-                                Email = reader["ClientEmail"].ToString()
-                            },
-
-                            Vehicule = new Vehicule
-                            {
-                                IdVehicule = (int)reader["IdVehicule"],
-                                Marque = reader["Marque"].ToString(),
-                                Modele = reader["Modele"].ToString(),
-                                Matricule = reader["Matricule"].ToString(),
-                                Disponible = (bool)reader["Disponible"],
-                                TypeVehicule = new TypeVehicule
-                                {
-                                    Libelle = reader["TypeVehicule"].ToString()
-                                }
-                            }
-                        };
-
-                        list.Add(location);
+                            DateCreation = (DateTime)reader["DateCreation"]
+                        });
                     }
                 }
             }
-
             return list;
         }
 
-        // Méthodes supplémentaires
-        public List<Location> GetByStatut(string statut)
+        public Location GetById(int id)
         {
-            var all = GetAll();
-            return all.FindAll(l => l.Statut.Equals(statut, StringComparison.OrdinalIgnoreCase));
+            return GetAll().FirstOrDefault(l => l.IdLocation == id);
         }
 
-        public decimal GetRevenusMois(int mois, int annee)
+        public void Add(Location location)
         {
-            var all = GetAll();
-            decimal total = 0;
-            foreach (var l in all)
+            using (var conn = DatabaseHelper.GetConnection())
             {
-                if (l.DateDebut.Month == mois && l.DateDebut.Year == annee)
-                {
-                    total += l.PrixTotal;
-                }
+                conn.Open();
+                var cmd = conn.CreateCommand();
+                cmd.CommandText = @"
+                    INSERT INTO Locations (IdClient, IdVehicule, DateDebut, DateFin, PrixTotal, Statut)
+                    VALUES (@IdClient, @IdVehicule, @DateDebut, @DateFin, @PrixTotal, @Statut)";
+                cmd.Parameters.AddWithValue("@IdClient", location.IdClient);
+                cmd.Parameters.AddWithValue("@IdVehicule", location.IdVehicule);
+                cmd.Parameters.AddWithValue("@DateDebut", location.DateDebut);
+                cmd.Parameters.AddWithValue("@DateFin", location.DateFin);
+                cmd.Parameters.AddWithValue("@PrixTotal", location.PrixTotal);
+                cmd.Parameters.AddWithValue("@Statut", location.Statut);
+                cmd.ExecuteNonQuery();
             }
-            return total;
+        }
+
+        public void Update(Location location)
+        {
+            using (var conn = DatabaseHelper.GetConnection())
+            {
+                conn.Open();
+                var cmd = conn.CreateCommand();
+                cmd.CommandText = @"
+                    UPDATE Locations
+                    SET IdClient=@IdClient,
+                        IdVehicule=@IdVehicule,
+                        DateDebut=@DateDebut,
+                        DateFin=@DateFin,
+                        PrixTotal=@PrixTotal,
+                        Statut=@Statut
+                    WHERE IdLocation=@Id";
+                cmd.Parameters.AddWithValue("@Id", location.IdLocation);
+                cmd.Parameters.AddWithValue("@IdClient", location.IdClient);
+                cmd.Parameters.AddWithValue("@IdVehicule", location.IdVehicule);
+                cmd.Parameters.AddWithValue("@DateDebut", location.DateDebut);
+                cmd.Parameters.AddWithValue("@DateFin", location.DateFin);
+                cmd.Parameters.AddWithValue("@PrixTotal", location.PrixTotal);
+                cmd.Parameters.AddWithValue("@Statut", location.Statut);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void Delete(int id)
+        {
+            using (var conn = DatabaseHelper.GetConnection())
+            {
+                conn.Open();
+                var cmd = conn.CreateCommand();
+                cmd.CommandText = "DELETE FROM Locations WHERE IdLocation=@Id";
+                cmd.Parameters.AddWithValue("@Id", id);
+                cmd.ExecuteNonQuery();
+            }
         }
     }
 }

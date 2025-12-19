@@ -7,6 +7,9 @@ namespace GestionLocationVoitures.DAL.Repositories
 {
     public class EntretienRepository
     {
+        // ==========================
+        // GET ALL ENTRETIENS
+        // ==========================
         public List<Entretien> GetAll()
         {
             var list = new List<Entretien>();
@@ -14,13 +17,15 @@ namespace GestionLocationVoitures.DAL.Repositories
             using (var conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
+
                 var cmd = new SqlCommand(
-                    @"SELECT e.*, 
-                             v.Marque, v.Modele, v.Matricule,
-                             t.Libelle AS TypeVehicule
+                    @"SELECT e.*,
+                             v.Marque,
+                             v.Modele,
+                             v.Matricule
                       FROM Entretiens e
-                      INNER JOIN Vehicules v ON e.IdVehicule = v.IdVehicule
-                      INNER JOIN TypeVehicules t ON v.IdTypeVehicule = t.IdTypeVehicule", conn);
+                      INNER JOIN Vehicules v ON e.IdVehicule = v.IdVehicule",
+                    conn);
 
                 using (var reader = cmd.ExecuteReader())
                 {
@@ -43,11 +48,7 @@ namespace GestionLocationVoitures.DAL.Repositories
                                 IdVehicule = (int)reader["IdVehicule"],
                                 Marque = reader["Marque"].ToString(),
                                 Modele = reader["Modele"].ToString(),
-                                Matricule = reader["Matricule"].ToString(),
-                                TypeVehicule = new TypeVehicule
-                                {
-                                    Libelle = reader["TypeVehicule"].ToString()
-                                }
+                                Matricule = reader["Matricule"].ToString()
                             }
                         };
 
@@ -59,22 +60,48 @@ namespace GestionLocationVoitures.DAL.Repositories
             return list;
         }
 
+        // ==========================
+        // GET ENTRETIENS À VENIR
+        // ==========================
         public List<Entretien> GetEntretiensAVenir(int jours)
         {
-            var all = GetAll();
             var dateLimite = DateTime.Now.AddDays(jours);
-            return all.FindAll(e => e.DateEntretien >= DateTime.Now && e.DateEntretien <= dateLimite);
+            var result = new List<Entretien>();
+
+            foreach (var e in GetAll())
+            {
+                if (e.DateEntretien >= DateTime.Now && e.DateEntretien <= dateLimite)
+                {
+                    result.Add(e);
+                }
+            }
+
+            return result;
         }
 
+        // ==========================
+        // GET ENTRETIENS PAR STATUT
+        // ==========================
         public List<Entretien> GetByStatut(string statut)
         {
-            var all = GetAll();
-            if (statut.Equals("Terminé", StringComparison.OrdinalIgnoreCase))
-                return all.FindAll(e => e.DateEntretien < DateTime.Now);
-            else if (statut.Equals("À venir", StringComparison.OrdinalIgnoreCase))
-                return all.FindAll(e => e.DateEntretien >= DateTime.Now);
-            else
-                return new List<Entretien>();
+            var result = new List<Entretien>();
+            var now = DateTime.Now;
+
+            foreach (var e in GetAll())
+            {
+                if (statut.Equals("Terminé", StringComparison.OrdinalIgnoreCase)
+                    && e.DateEntretien < now)
+                {
+                    result.Add(e);
+                }
+                else if (statut.Equals("À venir", StringComparison.OrdinalIgnoreCase)
+                         && e.DateEntretien >= now)
+                {
+                    result.Add(e);
+                }
+            }
+
+            return result;
         }
     }
 }
